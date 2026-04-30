@@ -1,0 +1,13 @@
+servers:
+  filesystem:
+    filesystem:
+      allow_read:
+        - "${workspace}"
+      allow_write:
+        - "${workspace}"
+      deny:
+        - "~/.ssh/**"
+        - "~/.aws/**"
+        - "~/.kube/**"
+        - "**/.env"
+

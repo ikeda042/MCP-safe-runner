@@ -1,0 +1,16 @@
+servers:
+  github:
+    env:
+      allow:
+        - GITHUB_PERSONAL_ACCESS_TOKEN
+    tools:
+      - match:
+          name_regex: "^(list|get|search)_"
+        action: allow
+      - match:
+          name_regex: "^(create|update|merge)_"
+        action: warn
+      - match:
+          name_regex: "^(delete|destroy|remove)_"
+        action: block
+

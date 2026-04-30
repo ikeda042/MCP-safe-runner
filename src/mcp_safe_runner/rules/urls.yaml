@@ -1,0 +1,11 @@
+rules:
+  - category: url.metadata
+    severity: critical
+    patterns: ["http://169.254.169.254/**"]
+  - category: url.localhost
+    severity: high
+    patterns: ["http://localhost/**", "http://127.0.0.1/**", "http://[::1]/**"]
+  - category: url.private_ip
+    severity: high
+    patterns: ["http://10.0.0.0/8", "http://172.16.0.0/12", "http://192.168.0.0/16"]
+
