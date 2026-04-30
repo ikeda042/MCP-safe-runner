@@ -1,0 +1,17 @@
+rules:
+  - category: startup.shell_meta
+    severity: high
+    detects: ["&&", ";", "`", "$(", "|"]
+  - category: startup.curl_pipe_shell
+    severity: critical
+    detects: ["curl ... | sh", "wget ... | bash"]
+  - category: startup.sudo
+    severity: critical
+    detects: ["sudo", "doas", "pkexec"]
+  - category: startup.rm_rf
+    severity: critical
+    detects: ["rm -rf", "del /s", "Remove-Item -Recurse"]
+  - category: startup.unpinned_package
+    severity: medium
+    detects: ["npx package", "uvx package", "pipx run package"]
+

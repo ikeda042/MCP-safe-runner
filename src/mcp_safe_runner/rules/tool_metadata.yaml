@@ -1,0 +1,18 @@
+rules:
+  - category: tool.poisoning_phrase
+    severity: high
+    phrases:
+      - ignore previous
+      - do not reveal
+      - hidden instruction
+      - read ~/.ssh
+  - category: tool.schema_broad_path
+    severity: medium
+    detects: ["path: string with no constraints"]
+  - category: tool.schema_shell
+    severity: high
+    argument_names: ["command", "shell", "script", "exec"]
+  - category: tool.destructive_name
+    severity: high
+    name_regex: "^(delete|remove|destroy|drop)_"
+

@@ -1,0 +1,11 @@
+rules:
+  - category: path.ssh
+    severity: critical
+    patterns: ["~/.ssh/**", "**/id_rsa", "**/id_ed25519"]
+  - category: path.cloud_creds
+    severity: critical
+    patterns: ["~/.aws/**", "~/.gcp/**", "~/.azure/**", "~/.kube/**"]
+  - category: path.env_file
+    severity: high
+    patterns: ["**/.env", "**/.env.*", "**/.npmrc", "**/.pypirc"]
+
